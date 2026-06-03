@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: fever-risk-api
 spec:
-  replicas: 2
+  replicas: 3
   selector:
     matchLabels:
       app: fever-risk-api
