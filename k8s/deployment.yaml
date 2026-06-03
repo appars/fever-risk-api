@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fever-risk-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fever-risk-api
+  template:
+    metadata:
+      labels:
+        app: fever-risk-api
+    spec:
+      containers:
+      - name: fever-risk-api
+        image: appars/fever-api:v1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fever-risk-api-service
+spec:
+  selector:
+    app: fever-risk-api
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+  type: NodePort
